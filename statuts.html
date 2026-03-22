@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statuts — SCAPE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --forest: #1a2418; --moss: #2d3d28; --fern: #4a6640; --sage: #8aaa7a;
+      --dew: #b8cfa8; --gold: #c4a84f; --cream: #f5f0e8;
+    }
+    body { font-family: 'Crimson Pro', Georgia, serif; background: var(--forest); color: var(--dew); min-height: 100vh; display: flex; flex-direction: column; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; background: rgba(10,16,8,.95); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; letter-spacing: .12em; color: var(--gold); text-decoration: none; }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a { font-size: .95rem; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; color: var(--dew); text-decoration: none; transition: color .3s; }
+    .nav-links a:hover { color: var(--gold); }
+    main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6rem 8vw; text-align: center; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); color: var(--cream); margin-bottom: 1.5rem; }
+    p { font-size: 1.1rem; line-height: 1.8; max-width: 50ch; color: var(--dew); font-weight: 300; margin-bottom: 2rem; }
+    .btn { display: inline-block; padding: .85rem 2.4rem; font-family: 'Crimson Pro', serif; font-size: 1rem; letter-spacing: .15em; text-transform: uppercase; text-decoration: none; transition: all .3s; border: 1.5px solid var(--dew); color: var(--dew); background: transparent; }
+    .btn:hover { background: var(--dew); color: var(--forest); }
+    footer { background: rgba(0,0,0,.5); padding: 2rem 8vw; display: flex; justify-content: space-between; font-size: .85rem; color: var(--fern); }
+    footer a { color: var(--sage); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="index.html">SCAPE</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="grand-livre.html">Le Grand Livre</a></li>
+      <li><a href="charte.html">Charte</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <main>
+    <p style="color: var(--gold); letter-spacing:.35em; text-transform: uppercase; font-size:.75rem; margin-bottom:1rem;">Grand Livre</p>
+    <h1>Statuts</h1>
+    <p>Cette page sera complétée prochainement avec les statuts officiels de l'association SCAPE.</p>
+    <a href="charte.html" class="btn">← Retour à la Charte</a>
+  </main>
+  <footer>
+    <span>© 2025 SCAPE</span>
+    <a href="index.html">Accueil</a>
+  </footer>
+</body>
+</html>

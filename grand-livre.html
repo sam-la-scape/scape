@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Grand Livre de la SCAPE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --forest: #1a2418; --moss: #2d3d28; --fern: #4a6640; --sage: #8aaa7a;
+      --dew: #b8cfa8; --mist: #e8ede4; --gold: #c4a84f; --cream: #f5f0e8; --bark: #3d2e20;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Crimson Pro', Georgia, serif; background: var(--forest); color: var(--mist); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(10,16,8,.95);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900;
+      letter-spacing: .12em; color: var(--gold); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-size: .95rem; font-weight: 300; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--dew); text-decoration: none; transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .page-header {
+      padding: 10rem 8vw 5rem;
+      background: linear-gradient(to bottom, rgba(10,16,8,1) 0%, rgba(26,36,24,.6) 60%, rgba(26,36,24,1) 100%),
+        url('https://la-scape.eu/wp-content/uploads/2022/01/011922_1743_1-1.jpg') center/cover;
+    }
+    .page-header p { color: var(--gold); letter-spacing: .35em; text-transform: uppercase; font-size: .75rem; margin-bottom: 1rem; }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900; color: var(--cream); line-height: 1.1;
+    }
+    .page-header .subtitle {
+      margin-top: 1.5rem; font-style: italic; color: var(--sage); font-size: 1.1rem;
+      max-width: 60ch; line-height: 1.7;
+    }
+
+    .content { max-width: 900px; margin: 0 auto; padding: 5rem 8vw; }
+    .section-intro {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.35rem; color: var(--gold); line-height: 1.6;
+      border-left: 2px solid var(--fern); padding-left: 1.8rem;
+      margin-bottom: 3rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--cream);
+      margin: 3rem 0 1.2rem; padding-top: 2rem;
+      border-top: 1px solid rgba(74,102,64,.4);
+    }
+    h2:first-of-type { border-top: none; margin-top: 0; }
+    h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--dew); margin: 2rem 0 .8rem; }
+    p { line-height: 1.9; color: var(--dew); font-weight: 300; font-size: 1.05rem; margin-bottom: 1.2rem; }
+    em { color: var(--sage); }
+    strong { color: var(--cream); font-weight: 400; }
+
+    .definition-box {
+      background: var(--moss); border: 1px solid rgba(196,168,79,.2);
+      padding: 2.5rem; margin: 2rem 0 3rem; position: relative;
+    }
+    .definition-box::before {
+      content: 'DÉFINITION';
+      position: absolute; top: -10px; left: 2rem;
+      background: var(--moss); padding: 0 .8rem;
+      font-size: .65rem; letter-spacing: .3em; color: var(--gold);
+    }
+    .definition-box p { font-size: 1.15rem; margin-bottom: 0; }
+    .definition-box strong {
+      font-family: 'Playfair Display', serif; font-size: 1.6rem;
+      font-style: italic; color: var(--gold);
+    }
+
+    .genese-img {
+      width: 100%; aspect-ratio: 16/7; object-fit: cover;
+      margin: 2rem 0; display: block;
+      border: 1px solid rgba(74,102,64,.3);
+    }
+
+    .facettes-accordion { margin: 2rem 0; }
+    .facette-item {
+      border-bottom: 1px solid rgba(74,102,64,.3); overflow: hidden;
+    }
+    .facette-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 0; cursor: pointer;
+      font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--gold);
+      list-style: none;
+    }
+    .facette-header::marker, .facette-header::-webkit-details-marker { display: none; }
+    .facette-header .toggle { color: var(--fern); font-size: 1.4rem; transition: transform .3s; }
+    details[open] .facette-header .toggle { transform: rotate(45deg); }
+    .facette-body { padding: 0 0 1.5rem; }
+    .facette-body p { font-size: 1rem; margin-bottom: .8rem; }
+    .facette-body p:last-child { margin-bottom: 0; }
+
+    .btn {
+      display: inline-block; padding: .85rem 2.4rem;
+      font-family: 'Crimson Pro', serif; font-size: 1rem; letter-spacing: .15em;
+      text-transform: uppercase; text-decoration: none; transition: all .3s;
+      border: 1.5px solid; margin-top: 1rem;
+    }
+    .btn-outline { background: transparent; border-color: var(--dew); color: var(--dew); }
+    .btn-outline:hover { background: var(--dew); color: var(--forest); }
+
+    footer {
+      background: rgba(0,0,0,.5); padding: 2rem 8vw;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-size: .85rem; color: var(--fern); letter-spacing: .1em;
+    }
+    footer a { color: var(--sage); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .content { padding: 3rem 5vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">SCAPE</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="grand-livre.html">Le Grand Livre</a></li>
+      <li><a href="charte.html">Charte</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header">
+    <p>Document doctrinal</p>
+    <h1>Le Grand Livre<br>de la SCAPE</h1>
+    <p class="subtitle">
+      Base d'Idées Canonique (BIC). Il décrit un concept alternatif à celui de la cynégétique,
+      avec de nombreuses implications politiques, juridiques, éthiques et sociétales.
+    </p>
+  </header>
+
+  <main class="content">
+
+    <div class="definition-box">
+      <p>La SCAPE est un concept, une organisation et une activité, définie comme :</p>
+      <br>
+      <strong>L'ART d'OBSERVER et d'IMMORTALISER des SCÈNES de VIES SAUVAGES.</strong>
+    </div>
+
+    <h2>La Genèse — Une activité ancestrale</h2>
+    <p>
+      En Ardèche, dans la grotte Chauvet, une peinture murale illustre des lions observant leurs proies, peintes sur le mur d'en face. Cet art primitif témoigne que le plaisir d'observer et d'immortaliser des scènes de vies sauvages est ancestral.
+    </p>
+    <p>
+      Avec l'émergence des arts, frontière entre l'homme animal et <em>Homo sapiens</em>, l'observation de la faune devient un acte intentionnel et transmissible. La SCAPE est née avec la civilisation, même si elle n'a été baptisée que récemment. Elle est plus légitime que certains loisirs dits « traditionnels », comme la cynégétique, qui n'est devenue un loisir de nantis que bien plus tard dans l'histoire humaine.
+    </p>
+
+    <img class="genese-img" src="https://la-scape.eu/wp-content/uploads/Raw-Photo-scaled.webp" alt="Scène de vie sauvage — renard">
+
+    <h2>Éradiquer la chasse</h2>
+    <p>
+      Tuer des animaux pour le plaisir n'est ni une tradition, ni un sport.
+    </p>
+    <p>
+      La SCAPE ne s'oppose pas à la chasse — c'est inefficace et parfois dangereux. Elle la <strong>remplace</strong>. Par un loisir plus compétent, plus efficace, plus éthique, plus moderne, plus écologique, moins coûteux, sans danger, consensuel et durable. Un loisir qui n'a que des avantages et qui peut bien mieux gérer la faune sauvage pour le bénéfice de tous les usagers et de la biodiversité.
+    </p>
+    <p>
+      Comme toutes les saloperies humaines, la cynégétique disparaîtra. La seule question est de savoir quand — et qui sera du bon côté de l'histoire.
+    </p>
+
+    <h2>Les multiples facettes de la SCAPE</h2>
+    <p>Il existe de nombreuses manières d'observer et d'immortaliser la vie.</p>
+
+    <div class="facettes-accordion">
+
+      <details class="facette-item">
+        <summary class="facette-header">
+          <span>L'Art…</span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="facette-body">
+          <p>Depuis toujours nos sociétés glorifient l'art de la guerre ou de la chasse. La SCAPE, elle, exalte un art de vivre en paix avec les hommes et les bêtes. Elle cultive l'art d'observer et de partager l'émotion de la rencontre furtive avec un animal sauvage et libre.</p>
+          <p>L'immortalisation s'exprime aussi par de nombreux arts traditionnels, comme la peinture, la sculpture, la tapisserie, mais aussi en littérature, en photo et en vidéo.</p>
+        </div>
+      </details>
+
+      <details class="facette-item">
+        <summary class="facette-header">
+          <span>…d'Observer…</span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="facette-body">
+          <p>Pour que les scènes de la vie des animaux sauvages soient authentiques, l'observateur doit être invisible pour le sujet observé. Il peut soit se camoufler, soit être toléré. La technique diffère totalement selon qu'il s'agit d'un mammifère, d'un oiseau, d'un reptile ou d'un insecte.</p>
+          <p>Un bon scape est une observation où le sujet se comporte comme si l'observateur n'était pas là. Le « camouflage » parfait est celui où l'homme est considéré comme faisant partie de la faune locale.</p>
+          <p>L'observation rapprochée se pratique généralement seul. La discrétion diminue fortement avec le nombre d'observateurs.</p>
+        </div>
+      </details>
+
+      <details class="facette-item">
+        <summary class="facette-header">
+          <span>…d'Immortaliser…</span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="facette-body">
+          <p>Contrairement au trophée cynégétique qui immortalise une mort, celui de la SCAPE immortalise la vie. L'immortalisation transforme une observation éphémère en un témoignage durable et transmissible.</p>
+          <p>L'image seule ne constitue pas une pratique de SCAPE. Elle doit être accompagnée d'un commentaire décrivant les conditions d'observation, la technique employée et son adaptation à l'éthologie du sujet observé.</p>
+        </div>
+      </details>
+
+      <details class="facette-item">
+        <summary class="facette-header">
+          <span>…de Scènes…</span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="facette-body">
+          <p>L'objet d'observation n'est pas l'animal, mais son comportement et son interaction avec son environnement. La SCAPE s'intéresse aux <em>vies sauvages</em>, ce qui la distingue d'une simple collecte d'images.</p>
+          <p>Cette recherche d'authenticité rend la SCAPE fondamentalement incompatible avec toute activité qui, comme la chasse-loisir, tue ou terrorise la faune.</p>
+        </div>
+      </details>
+
+      <details class="facette-item">
+        <summary class="facette-header">
+          <span>Ludique</span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="facette-body">
+          <p>La SCAPE est avant tout un loisir pratiqué depuis toujours. Le secret du plaisir d'observer est dans l'imagination qui complète l'observation et permet de comprendre et d'anticiper les scènes de vies sauvages.</p>
+        </div>
+      </details>
+
+      <details class="facette-item">
+        <summary class="facette-header">
+          <span>Éthique</span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="facette-body">
+          <p>Dans une société qui tolère encore que l'on tue par plaisir, observer sans nuire est un acte politique. La SCAPE ne se contente pas de proposer une alternative à la chasse : elle en conteste la légitimité morale.</p>
+          <p>La cynégétique repose sur un présupposé archaïque : que l'animal sauvage est une ressource disponible. Ce présupposé n'est pas une tradition respectable : c'est un privilège maintenu de force, sanctuarisé par des lobbies puissants.</p>
+          <p>L'éthique de la SCAPE, elle, ne demande rien à l'animal. Elle exige tout de l'observateur. C'est en cela qu'elle est subversive. C'est en cela qu'elle est nécessaire.</p>
+        </div>
+      </details>
+
+      <details class="facette-item">
+        <summary class="facette-header">
+          <span>Artistique</span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="facette-body">
+          <p>Observer sans perturber est un art, mais la SCAPE porte aussi une dimension artistique essentielle lorsqu'elle immortalise des scènes de vie sauvage par la photographie, la vidéo, le dessin ou l'écriture.</p>
+          <p>Immortaliser ne consiste pas à produire un simple document. C'est un acte de création qui cherche à restituer l'émotion de la rencontre, à révéler l'esthétique du vivant. Cet art célèbre la vie.</p>
+        </div>
+      </details>
+
+      <details class="facette-item">
+        <summary class="facette-header">
+          <span>Sensuelle</span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="facette-body">
+          <p>Tous ses sens en éveil enregistrent les informations comme les pièces d'un puzzle spatio-temporel. Chaque son, chaque odeur, chaque sensation, la brise sur le visage, la tension d'un silence soudain, la vibration imperceptible du sol, tout participe à l'élaboration d'un scénario.</p>
+          <p>Il n'y a pas de patience dans l'affût, il n'y a que de l'imprégnation.</p>
+        </div>
+      </details>
+
+      <details class="facette-item">
+        <summary class="facette-header">
+          <span>Scientifique</span>
+          <span class="toggle">+</span>
+        </summary>
+        <div class="facette-body">
+          <p>Le scapeur observe la faune parce que ça lui plaît. Ce qu'il fait n'est pas de la science. C'est de l'attention portée au vivant, librement, sans prélèvement, sans intervention, sans agenda.</p>
+          <p>La SCAPE n'est pas un programme scientifique. C'est un loisir. Un loisir sérieux, exigeant, fondé sur une connaissance réelle de l'éthologie et une éthique rigoureuse.</p>
+        </div>
+      </details>
+
+    </div>
+
+    <p style="margin-top: 3rem;">
+      <a href="charte.html" class="btn btn-outline">Lire la Charte →</a>
+    </p>
+
+  </main>
+
+  <footer>
+    <span>© 2025 SCAPE — L'alternative à la chasse</span>
+    <nav>
+      <a href="index.html">Accueil</a> &nbsp;·&nbsp;
+      <a href="charte.html">Charte</a> &nbsp;·&nbsp;
+      <a href="statuts.html">Statuts</a> &nbsp;·&nbsp;
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+</body>
+</html>

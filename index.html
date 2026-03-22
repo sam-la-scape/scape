@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCAPE — L'alternative à la chasse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest: #1a2418;
+      --moss: #2d3d28;
+      --fern: #4a6640;
+      --sage: #8aaa7a;
+      --dew: #b8cfa8;
+      --mist: #e8ede4;
+      --earth: #6b5240;
+      --bark: #3d2e20;
+      --gold: #c4a84f;
+      --cream: #f5f0e8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      background: var(--forest);
+      color: var(--mist);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(to bottom, rgba(10,16,8,.95) 0%, transparent 100%);
+      backdrop-filter: blur(2px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900; letter-spacing: .12em;
+      color: var(--gold); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Crimson Pro', serif; font-size: .95rem; font-weight: 300;
+      letter-spacing: .18em; text-transform: uppercase; color: var(--dew);
+      text-decoration: none; transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(10,16,8,.7) 0%, rgba(26,36,24,.4) 50%, rgba(10,16,8,.85) 100%),
+        url('https://la-scape.eu/wp-content/uploads/Raw-Photo-scaled.webp') center/cover no-repeat;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 0 8vw;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+      background: linear-gradient(to bottom, transparent, var(--forest));
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: 'Crimson Pro', serif; font-style: italic; font-size: 1.25rem;
+      color: var(--sage); letter-spacing: .1em; margin-bottom: 1rem;
+      opacity: 0; animation: fadeUp .9s .2s forwards;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif; font-weight: 900;
+      font-size: clamp(5rem, 14vw, 11rem); line-height: .9;
+      color: var(--cream); letter-spacing: -.02em;
+      opacity: 0; animation: fadeUp .9s .4s forwards;
+    }
+    .hero-sub {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.7rem);
+      color: var(--gold); margin-top: 1.5rem;
+      opacity: 0; animation: fadeUp .9s .6s forwards;
+    }
+    .hero-tagline {
+      margin-top: 2.5rem; max-width: 42ch;
+      font-size: 1.1rem; line-height: 1.8; color: var(--dew); font-weight: 300;
+      opacity: 0; animation: fadeUp .9s .8s forwards;
+    }
+    .hero-cta {
+      margin-top: 3rem; display: flex; gap: 1.2rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp .9s 1s forwards;
+    }
+    .btn {
+      display: inline-block; padding: .85rem 2.4rem;
+      font-family: 'Crimson Pro', serif; font-size: 1rem; letter-spacing: .15em;
+      text-transform: uppercase; text-decoration: none; transition: all .3s;
+      border: 1.5px solid;
+    }
+    .btn-primary { background: var(--gold); border-color: var(--gold); color: var(--forest); font-weight: 400; }
+    .btn-primary:hover { background: transparent; color: var(--gold); }
+    .btn-outline { background: transparent; border-color: var(--dew); color: var(--dew); }
+    .btn-outline:hover { background: var(--dew); color: var(--forest); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      font-size: .7rem; letter-spacing: .25em; text-transform: uppercase; color: var(--sage);
+      opacity: 0; animation: fadeUp .9s 1.4s forwards; z-index: 2;
+    }
+    .scroll-hint span { display: block; width: 1px; height: 48px; background: var(--fern);
+      animation: lineGrow 1.5s 1.6s ease-out infinite; }
+    @keyframes lineGrow {
+      0%   { transform: scaleY(0) translateY(-50%); opacity: 1; }
+      100% { transform: scaleY(1) translateY(50%); opacity: 0; }
+    }
+
+    /* ── SECTIONS COMMUNES ── */
+    section { padding: 6rem 8vw; }
+    .section-label {
+      font-size: .75rem; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem; font-weight: 300;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700; line-height: 1.15; color: var(--cream);
+    }
+    h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.6rem;
+      color: var(--dew); margin-bottom: 1rem;
+    }
+    p { line-height: 1.85; font-size: 1.05rem; color: var(--dew); font-weight: 300; }
+
+    /* ── DEFINITION ── */
+    .definition {
+      background: var(--moss);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .definition-img {
+      position: relative; overflow: hidden; aspect-ratio: 4/5;
+    }
+    .definition-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .8s ease;
+    }
+    .definition-img:hover img { transform: scale(1.04); }
+    .definition-img::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      border: 1px solid rgba(196,168,79,.25);
+      margin: 1.2rem;
+    }
+    .definition-text { display: flex; flex-direction: column; gap: 1.6rem; }
+    .definition-quote {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem); line-height: 1.4;
+      color: var(--gold); border-left: 2px solid var(--fern); padding-left: 1.5rem;
+    }
+
+    /* ── FACETTES ── */
+    .facettes { background: var(--forest); }
+    .facettes h2 { margin-bottom: 3.5rem; }
+    .facettes-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px; background: var(--fern);
+    }
+    .facette {
+      background: var(--forest); padding: 2.5rem 2rem;
+      transition: background .3s, transform .3s;
+      cursor: default; position: relative; overflow: hidden;
+    }
+    .facette::before {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .facette:hover { background: var(--moss); }
+    .facette:hover::before { transform: scaleX(1); }
+    .facette-num {
+      font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900;
+      color: rgba(196,168,79,.15); line-height: 1; margin-bottom: .8rem;
+    }
+    .facette h3 { font-size: 1.15rem; color: var(--gold); margin-bottom: .8rem; }
+    .facette p { font-size: .95rem; color: var(--sage); line-height: 1.7; }
+
+    /* ── MANIFESTE ── */
+    .manifeste {
+      background:
+        linear-gradient(135deg, rgba(10,16,8,.92) 0%, rgba(26,36,24,.85) 100%),
+        url('https://la-scape.eu/wp-content/uploads/2022/01/011922_1743_1-1.jpg') center/cover no-repeat fixed;
+    }
+    .manifeste-inner { max-width: 72ch; margin: 0 auto; text-align: center; }
+    .manifeste h2 { margin-bottom: 2.5rem; }
+    .manifeste p { margin-bottom: 1.4rem; font-size: 1.1rem; }
+    .manifeste .accent {
+      display: inline-block; margin-top: 2rem;
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.4rem;
+      color: var(--gold);
+    }
+
+    /* ── ETHIQUE ── */
+    .ethique {
+      background: var(--moss);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+    .ethique-col { display: flex; flex-direction: column; gap: 1.6rem; }
+    .ethique-col p + p { border-top: 1px solid rgba(138,170,122,.2); padding-top: 1.6rem; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--bark); text-align: center; }
+    .contact h2 { margin-bottom: 1rem; }
+    .contact p { margin-bottom: 2.5rem; max-width: 50ch; margin-left: auto; margin-right: auto; }
+    .contact-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: rgba(0,0,0,.5); padding: 2rem 8vw;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-size: .85rem; color: var(--fern); letter-spacing: .1em;
+    }
+    footer a { color: var(--sage); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--fern), transparent);
+      margin: 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 5vw; }
+      .definition, .ethique { grid-template-columns: 1fr; gap: 2.5rem; }
+      .definition-img { aspect-ratio: 16/9; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">SCAPE</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="grand-livre.html">Le Grand Livre</a></li>
+      <li><a href="charte.html">Charte</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <p class="hero-eyebrow">Observer &amp; Immortaliser</p>
+    <h1 class="hero-title">SCAPE</h1>
+    <p class="hero-sub">L'alternative à la chasse</p>
+    <p class="hero-tagline">
+      L'art d'observer et d'immortaliser des scènes de vies sauvages.
+      Une vision moderne, éthique et durable de notre relation à la nature.
+    </p>
+    <div class="hero-cta">
+      <a href="grand-livre.html" class="btn btn-primary">Découvrir la SCAPE</a>
+      <a href="contact.html" class="btn btn-outline">Nous contacter</a>
+    </div>
+    <div class="scroll-hint">Défiler<span></span></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- DEFINITION -->
+  <section class="definition" id="definition">
+    <div class="definition-img">
+      <img src="https://la-scape.eu/wp-content/uploads/Raw-Photo-scaled.webp" alt="Renard devant une mare — scène de vie sauvage">
+    </div>
+    <div class="definition-text">
+      <p class="section-label">Définition</p>
+      <h2>Ce qu'est<br>la SCAPE</h2>
+      <blockquote class="definition-quote">
+        La SCAPE est une alternative éthique et durable à la cynégétique.
+      </blockquote>
+      <p>
+        Elle ne détruit rien. Ni la vie, ni l'harmonie de la nature, ni la sécurité de ses usagers.
+        La SCAPE est à la chasse ce que la paix est à la guerre.
+      </p>
+      <p>
+        Elle apprend à vivre <em>avec</em> la nature plutôt que contre elle, et exige une relation
+        pacifiée à la faune sauvage, fondée sur l'observation, le respect et la coexistence.
+      </p>
+      <p>
+        Observer la faune sauvage dans le respect de son intégrité est un droit fondamental
+        que rien ne justifie de subordonner au droit de la détruire.
+      </p>
+      <a href="grand-livre.html" class="btn btn-outline" style="margin-top:.5rem; align-self:flex-start;">Lire le Grand Livre →</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FACETTES -->
+  <section class="facettes" id="facettes">
+    <p class="section-label">Ses facettes</p>
+    <h2>De nombreuses façons<br>d'observer et d'immortaliser</h2>
+    <div class="facettes-grid">
+      <div class="facette">
+        <div class="facette-num">01</div>
+        <h3>Ludique</h3>
+        <p>Un loisir pratiqué depuis toujours. Le plaisir d'observer réside dans l'imagination qui complète l'observation et permet d'anticiper les scènes de vies sauvages.</p>
+      </div>
+      <div class="facette">
+        <div class="facette-num">02</div>
+        <h3>Éthique</h3>
+        <p>Dans une société qui tolère encore que l'on tue par plaisir, observer sans nuire est un acte politique. L'éthique de la SCAPE n'exige rien de l'animal — elle exige tout de l'observateur.</p>
+      </div>
+      <div class="facette">
+        <div class="facette-num">03</div>
+        <h3>Artistique</h3>
+        <p>Immortaliser une scène, c'est un acte de création qui restitue l'émotion de la rencontre — par la photographie, la vidéo, le dessin ou l'écriture.</p>
+      </div>
+      <div class="facette">
+        <div class="facette-num">04</div>
+        <h3>Imaginaire</h3>
+        <p>Une méditation où l'observateur fusionne avec son environnement. Sans les voir, il sait où se trouve chaque animal, ce qu'il fait, ce qu'il s'apprête à faire.</p>
+      </div>
+      <div class="facette">
+        <div class="facette-num">05</div>
+        <h3>Sensuelle</h3>
+        <p>Tous les sens en éveil enregistrent les informations : le son, l'odeur, la brise, la tension d'un silence soudain. Il n'y a pas de patience dans l'affût, il n'y a que de l'imprégnation.</p>
+      </div>
+      <div class="facette">
+        <div class="facette-num">06</div>
+        <h3>Scientifique</h3>
+        <p>Fondée sur l'éthologie et une éthique rigoureuse, la SCAPE est un loisir sérieux et exigeant dont les observations peuvent intéresser chercheurs et gestionnaires d'espaces naturels.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- MANIFESTE -->
+  <section class="manifeste" id="manifeste">
+    <div class="manifeste-inner">
+      <p class="section-label">Manifeste</p>
+      <h2>Une vision moderne<br>de notre rapport à la nature</h2>
+      <p>
+        Bien qu'issue d'une pratique ancestrale — les premières peintures rupestres témoignent déjà de ce besoin d'immortaliser la vie sauvage —, la SCAPE est une vision résolument moderne de notre relation à la faune, inscrite dans une transition écologique douce et consensuelle.
+      </p>
+      <p>
+        La SCAPE ne s'oppose pas à la chasse : elle la remplace.
+        Par un loisir plus compétent, plus efficace, plus éthique, moins coûteux, sans danger, et qui peut mieux gérer la faune sauvage au bénéfice de tous les usagers et de la biodiversité.
+      </p>
+      <p>
+        Elle propose une solution pour remplacer la régulation cynégétique par une gestion sans risque pour les personnes et pour la faune sauvage, s'appuyant sur des études scientifiques validées.
+      </p>
+      <span class="accent">
+        « La SCAPE est congruente dans tous les débats<br>concernant la faune sauvage. »
+      </span>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ETHIQUE -->
+  <section class="ethique" id="ethique">
+    <div class="ethique-col">
+      <p class="section-label">Éthique &amp; Droit</p>
+      <h2>Observer sans nuire,<br>un acte politique</h2>
+      <p>
+        S'opposer à la chasse est inutile, dangereux et illégal. Observer la faune sauvage dans
+        le respect de son intégrité est un droit fondamental que rien ne justifie de subordonner au droit de la détruire.
+      </p>
+      <p>
+        Dans une société qui tolère encore que l'on tue par plaisir, observer sans nuire est
+        un acte politique et un rééquilibrage en faveur d'une majorité ignorée au profit
+        de la minorité cynégétique.
+      </p>
+    </div>
+    <div class="ethique-col">
+      <p style="margin-top: 4rem;">
+        La cynégétique repose sur un présupposé archaïque : que l'animal sauvage est une ressource
+        disponible, une « chose sans maître » que l'on peut s'approprier par la mort.
+        Ce présupposé n'est pas une tradition respectable : c'est un privilège maintenu de force,
+        protégé par une législation taillée sur mesure.
+      </p>
+      <p>
+        La SCAPE, elle, cultive l'empathie interspécifique — cette capacité à étendre sa
+        compréhension au-delà de sa propre espèce, jusqu'à la faune sauvage.
+        C'est de cette disposition qu'elle est née.
+      </p>
+      <p>
+        <em style="color: var(--gold);">C'est en cela qu'elle est subversive. C'est en cela qu'elle est nécessaire.</em>
+      </p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <p class="section-label">Rejoindre la communauté</p>
+    <h2>Parlons-nous</h2>
+    <p>Dites-nous tout le mal — ou tout le bien — que vous pensez de ce concept.</p>
+    <div class="contact-links">
+      <a href="contact.html" class="btn btn-primary">Envoyer un message</a>
+      <a href="charte.html" class="btn btn-outline">Lire la Charte</a>
+      <a href="grand-livre.html" class="btn btn-outline">Le Grand Livre</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 SCAPE — L'alternative à la chasse</span>
+    <nav aria-label="Footer">
+      <a href="grand-livre.html">Grand Livre</a> &nbsp;·&nbsp;
+      <a href="charte.html">Charte</a> &nbsp;·&nbsp;
+      <a href="statuts.html">Statuts</a> &nbsp;·&nbsp;
+      <a href="contact.html">Contact</a>
+    </nav>
+    <span>la-scape.eu</span>
+  </footer>
+
+</body>
+</html>

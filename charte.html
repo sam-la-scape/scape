@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charte de la SCAPE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --forest: #1a2418; --moss: #2d3d28; --fern: #4a6640; --sage: #8aaa7a;
+      --dew: #b8cfa8; --mist: #e8ede4; --gold: #c4a84f; --cream: #f5f0e8;
+    }
+    body { font-family: 'Crimson Pro', Georgia, serif; background: var(--forest); color: var(--mist); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem; background: rgba(10,16,8,.95);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; letter-spacing: .12em; color: var(--gold); text-decoration: none; }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a { font-size: .95rem; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; color: var(--dew); text-decoration: none; transition: color .3s; }
+    .nav-links a:hover { color: var(--gold); }
+
+    .page-header {
+      padding: 10rem 8vw 5rem;
+      background: linear-gradient(to bottom, rgba(10,16,8,1), rgba(26,36,24,.7) 60%, rgba(26,36,24,1));
+    }
+    .page-header p { color: var(--gold); letter-spacing: .35em; text-transform: uppercase; font-size: .75rem; margin-bottom: 1rem; }
+    .page-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; color: var(--cream); }
+
+    .content { max-width: 860px; margin: 0 auto; padding: 4rem 8vw 6rem; }
+
+    .preambule {
+      background: var(--moss); border-left: 3px solid var(--gold);
+      padding: 2.5rem 2.5rem 2.5rem 2rem; margin-bottom: 4rem;
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.15rem; line-height: 1.8; color: var(--dew);
+    }
+
+    article { margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(74,102,64,.3); }
+    article:last-child { border-bottom: none; }
+    .article-num {
+      font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900;
+      color: rgba(196,168,79,.12); line-height: 1; margin-bottom: .5rem;
+    }
+    h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 1.2rem; }
+    p { line-height: 1.9; color: var(--dew); font-weight: 300; font-size: 1.05rem; margin-bottom: 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    .btn { display: inline-block; padding: .85rem 2.4rem; font-family: 'Crimson Pro', serif; font-size: 1rem; letter-spacing: .15em; text-transform: uppercase; text-decoration: none; transition: all .3s; border: 1.5px solid; margin-top: 2rem; }
+    .btn-outline { background: transparent; border-color: var(--dew); color: var(--dew); }
+    .btn-outline:hover { background: var(--dew); color: var(--forest); }
+
+    footer { background: rgba(0,0,0,.5); padding: 2rem 8vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: .85rem; color: var(--fern); letter-spacing: .1em; }
+    footer a { color: var(--sage); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">SCAPE</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="grand-livre.html">Le Grand Livre</a></li>
+      <li><a href="charte.html">Charte</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header">
+    <p>Grand Livre de la SCAPE</p>
+    <h1>La Charte</h1>
+  </header>
+
+  <main class="content">
+
+    <div class="preambule">
+      Préambule — La SCAPE est née d'un constat simple : la nature appartient à tous, et observer la faune sauvage dans le respect de son intégrité est un droit fondamental que rien ne justifie de subordonner au droit de la détruire. Cette charte définit les valeurs, les engagements et les règles de conduite que tout scapeur adopte librement, non par obligation, mais par conviction.
+    </div>
+
+    <article>
+      <div class="article-num">01</div>
+      <h2>Article 1 — Objet</h2>
+      <p>La SCAPE est une pratique civile de découverte, d'observation et de protection de la faune sauvage dans son milieu naturel. Elle s'exerce librement, sans prélèvement, sans intervention et sans nuisance d'aucune sorte. Elle n'a pas à se justifier autrement que par le plaisir qu'elle procure et le respect qu'elle impose.</p>
+    </article>
+
+    <article>
+      <div class="article-num">02</div>
+      <h2>Article 2 — Liberté de pratique</h2>
+      <p>Le scapeur observe la faune parce que ça lui plaît. Il n'a pas plus à justifier ce plaisir que le promeneur n'a à justifier sa marche ou le lecteur son goût pour les livres. La SCAPE est un loisir libre, accessible à tous, qui ne requiert ni licence, ni autorisation, ni affiliation.</p>
+    </article>
+
+    <article>
+      <div class="article-num">03</div>
+      <h2>Article 3 — Respect de la faune</h2>
+      <p>Le scapeur observe sans perturber. Son objectif est d'être invisible pour l'animal, de ne modifier ni son comportement ni son environnement. Il adapte sa présence, ses mouvements, ses équipements à l'éthologie de chaque espèce observée.</p>
+      <p>Un bon scape est une observation où le sujet se comporte comme si l'observateur n'était pas là.</p>
+    </article>
+
+    <article>
+      <div class="article-num">04</div>
+      <h2>Article 4 — Incompatibilité avec la chasse</h2>
+      <p>La SCAPE est fondamentalement incompatible avec toute activité qui tue ou terrorise la faune. Elle se pratique dans des biotopes préservés ou restaurés, où la biodiversité tend vers l'équilibre naturel et où la faune est sereine.</p>
+    </article>
+
+    <article>
+      <div class="article-num">05</div>
+      <h2>Article 5 — Immortalisation responsable</h2>
+      <p>L'immortalisation d'une observation — qu'elle soit photographique, vidéo, littéraire ou artistique — doit être accompagnée d'un commentaire décrivant les conditions d'observation, la technique employée et son adaptation à l'éthologie du sujet observé. L'image seule ne constitue pas une pratique de SCAPE.</p>
+    </article>
+
+    <article>
+      <div class="article-num">06</div>
+      <h2>Article 6 — Engagement éthique</h2>
+      <p>Le scapeur s'engage à n'exercer aucune pression sur la faune, à ne pas révéler les localisations d'espèces sensibles, et à ne pas favoriser des pratiques qui mettraient en danger des individus ou des populations.</p>
+      <p>Il refuse les pratiques morbides qui glorifient la mise à mort et l'accumulation de trophées.</p>
+    </article>
+
+    <a href="statuts.html" class="btn btn-outline">Lire les Statuts →</a>
+
+  </main>
+
+  <footer>
+    <span>© 2025 SCAPE — L'alternative à la chasse</span>
+    <nav>
+      <a href="index.html">Accueil</a> &nbsp;·&nbsp;
+      <a href="grand-livre.html">Grand Livre</a> &nbsp;·&nbsp;
+      <a href="statuts.html">Statuts</a> &nbsp;·&nbsp;
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+</body>
+</html>

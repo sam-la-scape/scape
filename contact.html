@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — SCAPE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --forest: #1a2418; --moss: #2d3d28; --fern: #4a6640; --sage: #8aaa7a;
+      --dew: #b8cfa8; --mist: #e8ede4; --gold: #c4a84f; --cream: #f5f0e8;
+    }
+    body { font-family: 'Crimson Pro', Georgia, serif; background: var(--forest); color: var(--mist); min-height: 100vh; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem; background: rgba(10,16,8,.95);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; letter-spacing: .12em; color: var(--gold); text-decoration: none; }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a { font-size: .95rem; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; color: var(--dew); text-decoration: none; transition: color .3s; }
+    .nav-links a:hover { color: var(--gold); }
+
+    .contact-wrap {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+
+    .contact-left {
+      padding: 6rem 5rem;
+      background:
+        linear-gradient(160deg, rgba(10,16,8,.85), rgba(26,36,24,.75)),
+        url('https://la-scape.eu/wp-content/uploads/images-e1691502730321.jpg') center/cover no-repeat;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .contact-left p.label { color: var(--gold); letter-spacing: .35em; text-transform: uppercase; font-size: .75rem; margin-bottom: 1.5rem; }
+    .contact-left h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; color: var(--cream); line-height: 1.1; margin-bottom: 1.5rem; }
+    .contact-left .intro { line-height: 1.85; color: var(--dew); font-size: 1.1rem; font-weight: 300; max-width: 40ch; }
+
+    .contact-right {
+      padding: 6rem 5rem;
+      background: var(--moss);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .form-group { margin-bottom: 2rem; }
+    label {
+      display: block; font-size: .75rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--sage); margin-bottom: .6rem;
+    }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%; background: rgba(255,255,255,.05);
+      border: 1px solid rgba(138,170,122,.3); border-radius: 0;
+      padding: .9rem 1rem; color: var(--cream); font-family: 'Crimson Pro', serif; font-size: 1rem;
+      transition: border-color .3s, background .3s; outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--gold); background: rgba(196,168,79,.06);
+    }
+    textarea { resize: vertical; min-height: 140px; }
+    ::placeholder { color: rgba(184,207,168,.35); }
+
+    .btn-send {
+      width: 100%; padding: 1rem;
+      background: var(--gold); border: none; color: var(--forest);
+      font-family: 'Crimson Pro', serif; font-size: 1rem; letter-spacing: .2em;
+      text-transform: uppercase; cursor: pointer; transition: all .3s;
+    }
+    .btn-send:hover { background: var(--cream); }
+
+    .success-msg {
+      display: none; background: rgba(74,102,64,.3); border: 1px solid var(--fern);
+      padding: 1.2rem; color: var(--sage); font-style: italic; margin-top: 1rem;
+      text-align: center;
+    }
+
+    footer { background: rgba(0,0,0,.5); padding: 2rem 8vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: .85rem; color: var(--fern); letter-spacing: .1em; }
+    footer a { color: var(--sage); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .contact-left { padding: 4rem 5vw 3rem; min-height: 40vh; }
+      .contact-right { padding: 3rem 5vw 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">SCAPE</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="grand-livre.html">Le Grand Livre</a></li>
+      <li><a href="charte.html">Charte</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <p class="label">Nous écrire</p>
+      <h1>Parlons<br>de la SCAPE</h1>
+      <p class="intro">
+        Dites-nous tout le mal — ou tout le bien — que vous pensez de ce concept. Toutes les questions, remarques et propositions sont les bienvenues.
+      </p>
+    </div>
+
+    <div class="contact-right">
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="pseudo">Votre pseudonyme</label>
+          <input type="text" id="pseudo" name="pseudo" placeholder="Comment vous appeler ?">
+        </div>
+        <div class="form-group">
+          <label for="email">Adresse e-mail</label>
+          <input type="email" id="email" name="email" placeholder="votre@email.fr">
+        </div>
+        <div class="form-group">
+          <label for="message">Votre message</label>
+          <textarea id="message" name="message" placeholder="Votre message…"></textarea>
+        </div>
+        <button type="submit" class="btn-send">Envoyer</button>
+        <div class="success-msg" id="successMsg">
+          Merci pour votre message. Nous vous répondrons dans les meilleurs délais.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2025 SCAPE — L'alternative à la chasse</span>
+    <nav>
+      <a href="index.html">Accueil</a> &nbsp;·&nbsp;
+      <a href="grand-livre.html">Grand Livre</a> &nbsp;·&nbsp;
+      <a href="charte.html">Charte</a> &nbsp;·&nbsp;
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('contactForm').querySelectorAll('input, textarea').forEach(el => el.value = '');
+    }
+  </script>
+
+</body>
+</html>
